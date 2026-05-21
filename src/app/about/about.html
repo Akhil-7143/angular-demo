@@ -1,0 +1,23 @@
+<h1>Welcome to Directives</h1>
+<p>Akhil</p>
+
+<!-- @ngif (isActive) {
+    <h1>Active</h1>
+} -->
+
+<div [ngClass]="myClassName">Bckground Color</div>
+<input type="text" placeholder="background" [(ngModel)]="price" />
+
+<h1 [ngClass]="price > 500 ? 'text-danger' : 'text-success'">Product Price: ${{ price }}</h1>
+
+<h1 *ngIf="isActive" >Akhil</h1>
+<button (click)="toggle()">Toggle</button>
+<hr>
+
+<div class="col-8" [ngStyle]="bgColor">
+    <ul>
+        <li *ngFor="let student of studentsList; trackBy:trackbyStudent">
+            id:{{student.id}} -  {{student.name}}
+        </li>
+    </ul>
+</div>

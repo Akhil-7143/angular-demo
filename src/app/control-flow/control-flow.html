@@ -1,0 +1,54 @@
+<div class="col-3">
+  <input type="checkbox" [(ngModel)]="iscodeAvailable" /> Do u have coupen code?
+
+  @if (iscodeAvailable == true) {
+    <input type="text" placeholder="Enter code" />
+  }
+
+  <div class="row">
+    <div class="col-8 p-2 text-center">
+      @if (isTogglevisi() == true) {
+        <div class="bg-success">bg success</div>
+      } @else {
+        <div class="bg-danger">bg danger</div>
+      }
+    </div>
+    <div class="col-3">
+      <button (click)="togglebtn()" class="btn btn-primary">Change</button>
+    </div>
+  </div>
+</div>
+
+<hr />
+<div class="row">
+  <div class="col-8">
+    <div class="col-4">
+      <input type="text" placeholder="%" [(ngModel)]="studentMarks" />
+    </div>
+    <div class="col-4">
+      @if (studentMarks > 89) {
+        <strong class="text-success">Student has A Grade.</strong>
+      } @else if (studentMarks < 90 && studentMarks > 70) {
+        <span class="text-secondary">Student has B Grade.</span>
+      } @else if (studentMarks < 69 && studentMarks > 60) {
+        <span class="text-primary">Student has C Grade.</span>
+      } @else if (studentMarks < 59 && studentMarks!==0) {
+        <span class="text-warning">Student has D Grade.</span>
+      } @else {
+        <span class="text-danger">Student has Failed.</span>
+      }
+    </div>
+  </div>
+</div>
+
+
+
+<hr>
+
+<div class="col-8 bg-primary" >
+    <ul>
+        @for (item of itemsList; track $index) {
+            <li>{{item}}</li>
+        }
+    </ul>
+</div>
